@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <link href="/vite.svg" rel="icon" type="image/svg+xml"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>岁时令</title>
+</head>
+<body>
+
+<div id="app" style="display: none">
+
+</div>
+<div id="entry-page">
+    <div id="container" class="absolute z--1  w-full h-full">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+        <img alt="" src="/src/assets/text/1.svg">
+    </div>
+    <div id="enter-button">进入</div>
+    <div class="bg " style="position: relative">
+        <div class="absolute w-full   h-full flex justify-center items-center    ">
+            <div id="one" class="absolute ">
+                <img alt="logo" class="animate-spin animate-duration-20s w-150vw   origin-center m--10vw "
+                     src="/src/assets/imgs/circle.png"/>
+            </div>
+            <div id="two" class="absolute ">
+                <img alt="logo"
+                     class="animate-reverse  w-130vw  m--10vw  transition-all animate-duration-18s  ease-in-out origin-center animate-spin "
+                     src="/src/assets/imgs/circle.png"/>
+            </div>
+            <div id="three" class="absolute ">
+                <img alt="logo"
+                     class="  w-110vw  m--10vw     transition-all animate-duration-16s  ease-in-out origin-center animate-spin"
+                     src="/src/assets/imgs/circle.png"/>
+            </div>
+        </div>
+        <div class="absolute  w-full h-full flex justify-center items-center ">
+            <div class="absolute ">
+                <img alt="" class="w-100% animate-spin animate-reverse animate-duration-14s"
+                     src="/src/assets/imgs/1.png">
+            </div>
+
+            <div class="absolute ">
+                <img alt="" class="w-100% animate-spin  animate-duration-13s" src="/src/assets/imgs/2.png">
+            </div>
+            <div class="absolute ">
+                <img alt="" class="w-100% animate-spin animate-reverse animate-duration-12s"
+                     src="/src/assets/imgs/3.png">
+            </div>
+            <div class="absolute ">
+                <img alt="" class="w-100% animate-spin  animate-duration-10s" src="/src/assets/imgs/4.png">
+            </div>
+            <div class="absolute ">
+                <img alt="" class="w-100% animate-spin animate-reverse animate-duration-8s"
+                     src="/src/assets/imgs/5.png">
+            </div>
+            <div class="absolute ">
+                <img alt="" class="w-100% animate-spin  animate-duration-6s" src="/src/assets/imgs/6.png">
+            </div>
+            <div class="absolute ">
+                <img alt="" class="w-100% " src="/src/assets/imgs/7.png">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="module">
+    import {createAppEntry} from "@/main.js";
+
+    const imgUrl = (index) => {
+        return new URL('src/assets/text/' + (index + 1) + '.svg', import.meta.url).href
+    }
+    document.getElementById('enter-button').addEventListener('click', async () => {
+        // 隐藏入口页
+        document.getElementById('entry-page').style.display = 'none'
+        // 显示 Vue app 容器
+        document.getElementById('app').style.display = 'block'
+        // 动态加载 Vue 应用逻辑
+        const {createAppEntry} = await import('/src/main.js')
+        createAppEntry()
+    })
+    const container = document.getElementById('container');
+    const N = 12;  // 图片数量
+    const dotSize = 28;  // 图片尺寸（调整为28px）
+    const minDistance = 30; // 最小距离
+
+    const placedDots = [];  // 用于存储已放置的位置
+
+    // 计算两个点之间的距离
+    function distance(x1, y1, x2, y2) {
+        return Math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2);
+    }
+
+    // 判断新的位置是否符合最小间距要求
+    function isFarEnough(x, y) {
+        return placedDots.every(dot => distance(x, y, dot.x, dot.y) >= minDistance);
+    }
+
+    // 创建图片元素
+    function createImage(x, y, i) {
+        const img = document.createElement('img');
+        img.src = imgUrl(i); // 自定义图片的URL生成方式
+        img.className = 'shadow-svg animate-breath absolute z-99';
+        img.style.width = `${dotSize}px`;
+        img.style.height = `${dotSize}px`;
+        img.style.left = `${x}px`;
+        img.style.top = `${y}px`;
+        container.appendChild(img);
+    }
+
+    // 生成图片URL的函数，这里可以根据需要修改
+
+    // // 随机放置图片
+    // function placeImages() {
+    //     const quadrants = [
+    //         { xRange: [0, container.clientWidth / 4], yRange: [0, container.clientHeight / 2] }, // 第一象限
+    //         { xRange: [container.clientWidth / 4, container.clientWidth], yRange: [0, container.clientHeight / 2] }, // 第二象限
+    //         { xRange: [0, container.clientWidth / 2], yRange: [container.clientHeight / 4, container.clientHeight] }, // 第三象限
+    //         { xRange: [container.clientWidth / 2, container.clientWidth], yRange: [container.clientHeight / 4, container.clientHeight] }, // 第四象限
+    //     ];
+    //
+    //     let imgIndex = 0;
+    //
+    //     // 为每个象限放置3个元素
+    //     quadrants.forEach((quadrant, quadrantIndex) => {
+    //         for (let i = 0; i < 3; i++) {
+    //             let placed = false;
+    //             let tries = 0;
+    //             const maxTries = 12;
+    //
+    //             // 尝试放置图片，最多maxTries次
+    //             while (tries < maxTries && !placed) {
+    //                 // 在当前象限内随机生成位置
+    //                 const x = Math.random() * (quadrant.xRange[1] - quadrant.xRange[0]) + quadrant.xRange[0];
+    //                 const y = Math.random() * (quadrant.yRange[1] - quadrant.yRange[0]) + quadrant.yRange[0];
+    //
+    //                 // 确保每个图片位置间距不小于最小距离
+    //                 if (isFarEnough(x, y)) {
+    //                     placedDots.push({ x, y });
+    //                     createImage(x, y, imgIndex);
+    //                     imgIndex++;
+    //                     placed = true;
+    //                 }
+    //
+    //                 tries++;
+    //             }
+    //
+    //             // 如果maxTries尝试失败，警告
+    //             if (tries === maxTries) {
+    //                 console.warn(`放置失败：第 ${imgIndex + 1} 个元素在 ${maxTries} 次尝试后未找到合适位置`);
+    //             }
+    //         }
+    //     });
+    // }
+    //
+    // // 页面加载完后调用
+    // window.onload = function () {
+    //     placeImages();
+    // };
+</script>
+</body>
+<style lang="scss">
+  #container {
+    img {
+        //position: absolute;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .animate-breath {
+    animation: breathe 3s infinite;
+  }
+
+  .dot {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+  }
+
+  .shadow-svg {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* 将元素偏移其宽高的一半，从而实现居中 */
+    filter: drop-shadow(0 0 10px var(--color-primary));
+    transition-property: all;
+  }
+
+  #entry-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    bottom: 0;
+    right: 0;
+    text-align: center;
+  }
+
+  .bg {
+    position: relative;
+    height: 100%;
+
+    img {
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+    50% {
+      opacity: .8;
+      scale: .9;
+    }
+  }
+
+  @keyframes rotate-clockwise {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg); /* 顺时针一圈 */
+    }
+  }
+</style>
+</html>
